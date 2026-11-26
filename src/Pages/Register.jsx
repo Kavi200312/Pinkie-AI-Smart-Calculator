@@ -103,8 +103,13 @@ function Register({ onLogin }) {
                         </button>
                     </div>
 
-                    {message && <p style={{ color: "green" }}>{message}</p>}
-                    {error && <p style={{ color: "red" }}>{error}</p>}
+                    {message && (
+                        <p className="register-success">{message}</p>
+                    )}
+
+                    {error && (
+                        <p className="login-error">{error}</p>
+                    )}
 
                     <button
                         type="submit"

@@ -4,98 +4,181 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #ffe4ef, #fbc2d9, #fff0f6);
-  font-family: Arial, sans-serif;
-  padding: 20px;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 15% 20%, #fff 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, #ffc5df 0, transparent 35%),
+    linear-gradient(135deg, #ffe4ef, #fbc2d9, #fff0f6);
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 .login-card {
   width: 100%;
-  max-width: 420px;
-  padding: 40px;
-  background: white;
-  border-radius: 25px;
+  max-width: 430px;
+  padding: 45px 38px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
   text-align: center;
-  box-shadow: 0 15px 45px rgba(200, 60, 120, 0.15);
+  box-shadow: 0 20px 60px rgba(200, 60, 120, 0.18);
   animation: fadeIn 0.8s ease;
 }
 
 .login-icon {
-  margin-bottom: 20px;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffe4ef;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
 }
 
 .login-card h1 {
   color: #c0266d;
-  margin-bottom: 10px;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 10px;
 }
 
 .subtitle {
-  color: #999;
-  margin-bottom: 30px;
+  color: #a47b8e;
+  font-size: 14px;
+  margin-bottom: 32px;
 }
 
 .input-group {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px;
-  margin-bottom: 18px;
-  border: 1px solid #f3c5d9;
-  border-radius: 12px;
+  gap: 12px;
+  padding: 15px 16px;
+  margin-bottom: 20px;
+  background: #fff8fb;
+  border: 1.5px solid #f5c6da;
+  border-radius: 15px;
   color: #d9468c;
+  transition: 0.3s ease;
+}
+
+.input-group:focus-within {
+  border-color: #ec4899;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.10);
+  transform: translateY(-2px);
 }
 
 .input-group input {
   width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
+  background: transparent;
+  color: #6b3450;
   font-size: 14px;
 }
 
+.input-group input::placeholder {
+  color: #c59aaa;
+}
+
 .input-group button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
   border: none;
   background: none;
   color: #d9468c;
   cursor: pointer;
 }
 
+.input-group button:hover {
+  color: #a91d61;
+}
+
+.login-error {
+  padding: 11px;
+  margin: 0 0 18px;
+  background: #fff0f0;
+  border: 1px solid #ffcaca;
+  border-radius: 10px;
+  color: #d93636;
+  font-size: 13px;
+  text-align: left;
+}
+
 .login-button {
   width: 100%;
-  padding: 15px;
+  padding: 16px;
+  margin-top: 5px;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #ec4899, #d9468c);
+  border-radius: 15px;
+  background: linear-gradient(90deg, #ec4899, #d9468c, #c0266d);
   color: white;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(217, 70, 140, 0.25);
+  transition: 0.3s ease;
 }
 
-.login-button:hover {
+.login-button:hover:not(:disabled) {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px #f3b3d0;
+  box-shadow: 0 12px 25px rgba(217, 70, 140, 0.35);
+}
+
+.login-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .signup-text {
-  margin-top: 25px;
-  color: #888;
+  margin-top: 28px;
+  color: #987b89;
   font-size: 14px;
 }
 
-.signup-text span {
+.signup-text a {
   color: #d9468c;
   font-weight: bold;
-  cursor: pointer;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.signup-text a:hover {
+  color: #a91d61;
+  text-decoration: underline;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 35px 23px;
+    border-radius: 23px;
+  }
+
+  .login-card h1 {
+    font-size: 26px;
   }
 }

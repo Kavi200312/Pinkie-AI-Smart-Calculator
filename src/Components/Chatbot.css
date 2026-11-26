@@ -1,4 +1,8 @@
 
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
 * {
   box-sizing: border-box;
 }
@@ -10,10 +14,13 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Sidebar */
+/* =====================================
+   SIDEBAR
+===================================== */
 
 .chat-sidebar {
-  width: 260px;
+  width: 270px;
+  min-width: 270px;
   min-height: 100vh;
   background: #ffffff;
   border-right: 1px solid #f5dce8;
@@ -21,6 +28,8 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Logo */
 
 .chat-logo {
   display: flex;
@@ -30,9 +39,18 @@
   margin-bottom: 35px;
 }
 
+.chat-logo svg {
+  filter: drop-shadow(0 3px 5px #f7c4d9);
+}
+
 .chat-logo h2 {
   font-size: 22px;
+  font-weight: 700;
 }
+
+/* =====================================
+   NEW CHAT BUTTON
+===================================== */
 
 .new-chat-btn {
   display: flex;
@@ -41,39 +59,162 @@
   gap: 10px;
   padding: 13px;
   border: none;
-  border-radius: 12px;
+  border-radius: 13px;
   background: linear-gradient(135deg, #f58ab8, #e84e91);
   color: white;
   font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  margin-bottom: 35px;
+  margin-bottom: 32px;
   transition: 0.3s;
 }
 
 .new-chat-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px #f5bad3;
+  box-shadow: 0 7px 18px #f5bad3;
 }
 
+.new-chat-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   RECENT CHATS
+===================================== */
+
 .chat-sidebar h4 {
-  color: #a65a7d;
+  color: #c05b8b;
   font-size: 13px;
-  margin-bottom: 15px;
+  font-weight: 700;
+  margin: 5px 0 16px;
+  padding-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .chat-history {
   display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 3px 2px 15px;
+}
+
+/* Scrollbar */
+
+.chat-history::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+  background: #f3b5cf;
+  border-radius: 10px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Empty History */
+
+.chat-history > p {
+  text-align: center;
+  color: #c49aaf;
+  font-size: 13px;
+  padding: 20px 5px;
+}
+
+/* Individual Chat Card */
+
+.chat-history-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: #fff5f9;
+  transition: all 0.25s ease;
+}
+
+.chat-history-item:hover {
+  background: #ffe8f1;
+  border-color: #f7c6da;
+  transform: translateX(3px);
+  box-shadow: 0 4px 12px rgba(232, 78, 145, 0.08);
+}
+
+/* Open Chat Button */
+
+.chat-history-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px;
-  border-radius: 10px;
-  color: #9b5878;
-  background: #fff0f6;
-  font-size: 14px;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: #96516f;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
 }
+
+.chat-history-open svg {
+  flex-shrink: 0;
+  color: #e84e91;
+}
+
+.chat-history-open span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-history-open:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Delete Button */
+
+.delete-chat-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #d78aa9;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.25s;
+}
+
+.chat-history-item:hover .delete-chat-btn {
+  opacity: 1;
+}
+
+.delete-chat-btn:hover {
+  background: #ffd6e5;
+  color: #d82e73;
+}
+
+/* =====================================
+   SIDEBAR BOTTOM
+===================================== */
 
 .sidebar-bottom {
   margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #f8e3ed;
 }
 
 .sidebar-bottom button {
@@ -86,10 +227,19 @@
   border-radius: 10px;
   background: #fff0f6;
   color: #d94385;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-/* Main Chat Area */
+.sidebar-bottom button:hover {
+  background: #ffe0ed;
+}
+
+/* =====================================
+   MAIN CHAT AREA
+===================================== */
 
 .chat-main {
   flex: 1;
@@ -99,10 +249,13 @@
   min-height: 100vh;
 }
 
+/* Header */
+
 .chat-header {
   background: white;
   padding: 22px 35px;
   border-bottom: 1px solid #f5dce8;
+  box-shadow: 0 2px 10px rgba(220, 100, 150, 0.04);
 }
 
 .chat-header h2 {
@@ -116,7 +269,9 @@
   margin-top: 5px;
 }
 
-/* Messages */
+/* =====================================
+   CHAT MESSAGES
+===================================== */
 
 .chat-messages {
   flex: 1;
@@ -127,6 +282,8 @@
   gap: 18px;
 }
 
+/* Welcome Screen */
+
 .chat-welcome {
   margin: auto;
   text-align: center;
@@ -135,6 +292,7 @@
 
 .chat-welcome svg {
   margin-bottom: 15px;
+  filter: drop-shadow(0 4px 8px #f5bad3);
 }
 
 .chat-welcome h1 {
@@ -147,6 +305,8 @@
   font-size: 15px;
 }
 
+/* Message Bubbles */
+
 .message {
   max-width: 70%;
   padding: 14px 18px;
@@ -157,22 +317,36 @@
   animation: messageAppear 0.3s ease;
 }
 
+/* User Message */
+
 .message.user {
   align-self: flex-end;
   background: linear-gradient(135deg, #f58ab8, #e84e91);
   color: white;
   border-bottom-right-radius: 5px;
+  box-shadow: 0 4px 12px rgba(232, 78, 145, 0.12);
 }
 
-.message.assistant {
+/* AI Message */
+
+.message.bot {
   align-self: flex-start;
   background: white;
   color: #80536a;
   border: 1px solid #f5dce8;
   border-bottom-left-radius: 5px;
+  box-shadow: 0 4px 12px rgba(220, 100, 150, 0.05);
 }
 
-/* Input Area */
+/* Typing Animation */
+
+.message.bot:last-child {
+  animation: messageAppear 0.3s ease;
+}
+
+/* =====================================
+   INPUT AREA
+===================================== */
 
 .chat-input-area {
   display: flex;
@@ -184,6 +358,12 @@
   border: 1px solid #f3bfd5;
   border-radius: 18px;
   box-shadow: 0 5px 20px rgba(220, 100, 150, 0.08);
+  transition: 0.3s;
+}
+
+.chat-input-area:focus-within {
+  border-color: #e84e91;
+  box-shadow: 0 5px 20px rgba(232, 78, 145, 0.15);
 }
 
 .chat-input-area input {
@@ -201,6 +381,8 @@
   color: #c49aaf;
 }
 
+/* Send Button */
+
 .chat-input-area button {
   width: 45px;
   height: 45px;
@@ -217,9 +399,18 @@
 
 .chat-input-area button:hover {
   transform: scale(1.08);
+  box-shadow: 0 4px 12px #f5bad3;
 }
 
-/* Animation */
+.chat-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
 
 @keyframes messageAppear {
   from {
@@ -233,11 +424,15 @@
   }
 }
 
-/* Responsive Design */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 650px) {
+
   .chat-sidebar {
     width: 75px;
+    min-width: 75px;
     padding: 20px 10px;
   }
 
@@ -248,13 +443,24 @@
   .chat-logo h2,
   .chat-sidebar h4,
   .new-chat-btn,
-  .chat-history span,
+  .chat-history-open span,
+  .delete-chat-btn,
   .sidebar-bottom button {
-    font-size: 0;
+    display: none;
   }
 
-  .chat-history {
+  .chat-history-item {
     justify-content: center;
+    padding: 5px 2px;
+  }
+
+  .chat-history-open {
+    justify-content: center;
+    padding: 9px 3px;
+  }
+
+  .sidebar-bottom {
+    display: none;
   }
 
   .chat-messages {
@@ -271,5 +477,92 @@
 
   .message {
     max-width: 90%;
+  }
+
+  .chat-welcome h1 {
+    font-size: 24px;
+  }
+}
+
+/* Recent Chat Date and Time */
+
+.chat-history-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-history-details > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-history-details small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #bd82a0;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.chat-history-details small svg {
+  color: #e88ab3;
+  flex-shrink: 0;
+}
+
+.chat-history-open {
+  align-items: center;
+}
+
+@media (max-width: 650px) {
+  .chat-history-details {
+    display: none;
+  }
+}
+
+/* Pinkie Typing Animation */
+
+.typing-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d94385;
+}
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e84e91;
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
   }
 }

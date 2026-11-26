@@ -88,7 +88,7 @@ function Login({ onRegister, onLoginSuccess }) {
                     </div>
 
                     {error && (
-                        <p style={{ color: "red" }}>{error}</p>
+                        <p className="login-error">{error}</p>
                     )}
 
                     <button
